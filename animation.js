@@ -3,17 +3,18 @@ const animations = {
     idle: { row: 0, frames: 6 },
     runLeft: { row: 1, frames: 8 },
     runRight: { row: 2, frames: 8 },
-    raiseHand: { row: 3, frames: 8 },
-    standSit: { row: 4, frames: 8 },
+    raiseHand: { row: 3, frames: 6 },
+    standSit: { row: 4, frames: 6 },
     crying: { row: 5, frames: 8 },
-    scratching: { row: 6, frames: 8 },
-    jumping: { row: 7, frames: 8 },
-    licking: { row: 8, frames: 8 }
-}
+    scratching: { row: 6, frames: 6 },
+    jumping: { row: 7, frames: 6 },
+    licking: { row: 8, frames: 6 }
+};
 let currentFrame = 0;
 let currentAnimation = animations.idle;
 let animationTimer;
-function playAnimation(name, speed = 180) {
+
+function playAnimation(name, speed = 300, loop = false, repetitions = 1) {
     const animation = animations[name];
     if (!animation) return;
 
@@ -21,14 +22,54 @@ function playAnimation(name, speed = 180) {
 
     currentAnimation = animation;
     currentFrame = 0;
+    let completedRepetitions = 0;
 
     animationTimer = setInterval(() => {
-        character.style.backgroundPosition =
-            `${-currentFrame * 110.75}px ${-currentAnimation.row * 120}px`;
+        const x = (currentFrame / 7) * 100;
+        const y = (currentAnimation.row / 8) * 100;
 
-        currentFrame = (currentFrame + 1) % currentAnimation.frames;
+        character.style.backgroundPosition = `${x}% ${y}%`;
+
+        if (currentFrame === currentAnimation.frames - 1) {
+            completedRepetitions++;
+
+            if (!loop && completedRepetitions >= repetitions) {
+                clearInterval(animationTimer);
+                playAnimation("idle", 180, true);
+                scheduleNextAction();
+                return;
+            }
+
+            currentFrame = 0;
+        } else {
+            currentFrame++;
+        }
     }, speed);
 }
 
+const randomActions = [
+    { name: "scratching", repetitions: 5 },
+    { name: "licking", repetitions: 4 },
+    { name: "raiseHand", repetitions: 2 },
+    { name: "standSit", repetitions: 4 },
+    { name: "runLeft", repetitions: 5 },
+    { name: "runRight", repetitions: 5 },
+    { name: "jumping", repetitions: 5 }
+];
 
-playAnimation("idle");
+function chooseRandomAction() {
+    const randomIndex = Math.floor(Math.random() * randomActions.length);
+    const action = randomActions[randomIndex];
+
+    playAnimation(action.name, 180, false, action.repetitions);
+}
+
+function scheduleNextAction() {
+    const delay = Math.random() * 4000 + 3000;
+
+    setTimeout(() => {
+        chooseRandomAction();
+    }, delay);
+}
+playAnimation("idle", 180, true);
+scheduleNextAction();

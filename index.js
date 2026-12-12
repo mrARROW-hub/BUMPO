@@ -1,8 +1,8 @@
 const { app, BrowserWindow} = require('electron');
 function createWindow() {
     const win = new BrowserWindow({
-    width: 300,
-    height: 300,
+    width: 111,
+    height: 120,
     transparent: true,
     frame: false,
     alwaysOnTop: true,
