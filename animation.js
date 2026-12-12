@@ -29,6 +29,12 @@ function playAnimation(name, speed = 300, loop = false, repetitions = 1) {
         const y = (currentAnimation.row / 8) * 100;
 
         character.style.backgroundPosition = `${x}% ${y}%`;
+        if (currentAnimation === animations.runLeft) {
+        window.glitch.moveWindowBy( 8, 0);
+        };
+        if (currentAnimation === animations.runRight) {
+        window.glitch.moveWindowBy( -8, 0);
+        };
 
         if (currentFrame === currentAnimation.frames - 1) {
             completedRepetitions++;
@@ -71,5 +77,26 @@ function scheduleNextAction() {
         chooseRandomAction();
     }, delay);
 }
+
+let handlingCollision = false;
+
+window.glitch.onMovementBlocked((data) => {
+    if (handlingCollision) return;
+
+    if (
+        currentAnimation !== animations.runLeft &&
+        currentAnimation !== animations.runRight
+    ) {
+        return;
+    }
+
+    handlingCollision = true;
+
+    const oppositeDirection =
+        data.direction === "left" ? "runRight" : "runLeft";
+
+    playAnimation(oppositeDirection, 180, false, 2);
+});
+
 playAnimation("idle", 180, true);
 scheduleNextAction();

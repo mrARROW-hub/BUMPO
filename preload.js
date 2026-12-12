@@ -1,0 +1,11 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('glitch', {
+    moveWindow: (x, y) => ipcRenderer.send('move-window', x, y),
+    moveWindowBy: (dx, dy) => ipcRenderer.send('move-window-by', dx, dy),
+    onMovementBlocked: (callback) => {
+        ipcRenderer.on('movement-blocked', (_event, data) => {
+            callback(data);
+        })
+    }
+});
