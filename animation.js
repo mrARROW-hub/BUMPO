@@ -13,6 +13,7 @@ const animations = {
 let currentFrame = 0;
 let currentAnimation = animations.idle;
 let animationTimer;
+let jumpDirection = "right";
 
 function playAnimation(name, speed = 300, loop = false, repetitions = 1) {
     const animation = animations[name];
@@ -35,6 +36,14 @@ function playAnimation(name, speed = 300, loop = false, repetitions = 1) {
         if (currentAnimation === animations.runRight) {
         window.glitch.moveWindowBy( -8, 0);
         };
+        if (currentAnimation === animations.jumping) {
+            const horizontalMovement = jumpDirection === "right" ? -12:12;
+            if (currentFrame <= 2) {
+        window.glitch.moveWindowBy(horizontalMovement, -10);
+        } else {
+        window.glitch.moveWindowBy(horizontalMovement, 10);
+        }
+        }
 
         if (currentFrame === currentAnimation.frames - 1) {
             completedRepetitions++;
@@ -60,15 +69,23 @@ const randomActions = [
     { name: "standSit", repetitions: 4 },
     { name: "runLeft", repetitions: 5 },
     { name: "runRight", repetitions: 5 },
-    { name: "jumping", repetitions: 5 }
+    { name: "jumping", repetitions: 2 }
 ];
 
 function chooseRandomAction() {
     const randomIndex = Math.floor(Math.random() * randomActions.length);
     const action = randomActions[randomIndex];
+    if (action.name === "jumping") {
+        jumpDirection = Math.random() < 0.5 ? "left" : "right";
+    }
 
     playAnimation(action.name, 180, false, action.repetitions);
 }
+character.addEventListener("dblclick", () => {
+    jumpDirection = Math.random() < 0.5 ? "left" : "right";
+
+    playAnimation("jumping", 180, false, 2);
+});
 
 function scheduleNextAction() {
     const delay = Math.random() * 4000 + 3000;

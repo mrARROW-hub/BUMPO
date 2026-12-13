@@ -3,12 +3,61 @@
 <head>
     <title>Glitch</title>
     <style>
-    body {
-        margin: 0;
-        background: transparent;
-        overflow: hidden;
-    }
-    .character {
+    
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    width: 360px;
+    height: 200px;
+    background: transparent;
+    overflow: hidden;
+}
+.scene {
+    position: relative;
+    width: 360px;
+    height: 200px;
+}
+.dialogue-box {
+    position: absolute;
+    top: 8px;
+    left: 120px;
+
+    width: fit-content;
+    max-width: 225px;
+    min-width: 100px;
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    background: #fff2cf;
+    border: 3px solid #382b24;
+    border-radius: 5px;
+
+    box-shadow: 4px 4px 0 #382b24;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+}
+#dialogue-text {
+    margin: 0;
+    color: #382b24;
+
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: break-word;
+}
+.character {
+    position: absolute;
+    left: 5px;
+    bottom: 0;
+
     width: 110.75px;
     height: 120px;
 
@@ -16,12 +65,20 @@
     background-size: 800% 900%;
     background-position: 0 0;
     background-repeat: no-repeat;
+
     overflow: hidden;
-    }
+    z-index: 1;
+}
+
 </style>
 </head>
 <body>
+    <div class="scene">
+        <div class="dialogue-box">
+            <p id="dialogue-text">........</p>
+        </div>
     <div class="character"></div>
+    </div>
 </body>
 <script src="./animation.js"></script>
 </html>

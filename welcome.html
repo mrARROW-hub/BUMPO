@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLITCH</title>
+    <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+
+    <main class="welcome">
+        <div class="content">
+            <h1>GLITCH</h1>
+            <p>Your little desktop companion.</p>
+
+            <button id="run-button">
+                RUN BLINGBARA
+            </button>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("run-button").addEventListener("click", () => {
+            window.glitch.runBlingbara();
+        });
+    </script>
+
+</body>
+</html>
