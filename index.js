@@ -59,6 +59,13 @@ ipcMain.on('run-blingbara', () => {
         welcomeWindow.close();
     }
 });
+ipcMain.on('resize-window', (event, width, height) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+
+    if (!win) return;
+
+    win.setSize(width, height);
+});
 
 ipcMain.on('move-window', (event, x, y) => {
     const win = BrowserWindow.fromWebContents(event.sender);
@@ -78,9 +85,10 @@ ipcMain.on('move-window-by', (event, dx, dy) => {
 
     const display = screen.getDisplayNearestPoint({ x, y });
     const area = display.workArea;
+    const [windowWidth, windowHeight] = win.getSize();
 
-    const newX = Math.max(area.x, Math.min(targetX, area.x + area.width - 360));
-    const newY = Math.max(area.y, Math.min(targetY, area.y + area.height - 200));
+    const newX = Math.max(area.x, Math.min(targetX, area.x + area.width - windowWidth));
+    const newY = Math.max(area.y, Math.min(targetY, area.y + area.height - windowHeight));
 
     const hitEdge = newX !== targetX || newY !== targetY;
 

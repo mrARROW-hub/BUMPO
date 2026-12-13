@@ -82,10 +82,12 @@ function showDialogue(category, force = false) {
 
     textElement.textContent = message;
     dialogueBox.style.display = "flex";
+    window.glitch.resizeWindow(360, 200);
     clearTimeout(hideDialogueTimer);
 
     hideDialogueTimer = setTimeout(() => {
-        dialogueBox.style.display = "none";
+    dialogueBox.style.display = "none";
+   // window.glitch.resizeWindow(111, 120);
     }, DIALOGUE_DISPLAY_TIME);
 }
 
