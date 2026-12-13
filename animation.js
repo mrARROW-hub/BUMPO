@@ -50,6 +50,9 @@ function playAnimation(name, speed = 300, loop = false, repetitions = 1) {
 
             if (!loop && completedRepetitions >= repetitions) {
                 clearInterval(animationTimer);
+                if (handlingCollision) {
+                handlingCollision = false;
+    }
                 playAnimation("idle", 180, true);
                 scheduleNextAction();
                 return;
@@ -65,8 +68,8 @@ function playAnimation(name, speed = 300, loop = false, repetitions = 1) {
 const randomActions = [
     { name: "scratching", repetitions: 5 },
     { name: "licking", repetitions: 4 },
-    { name: "raiseHand", repetitions: 2 },
-    { name: "standSit", repetitions: 4 },
+    { name: "raiseHand", repetitions: 1 },
+    { name: "standSit", repetitions: 1 },
     { name: "runLeft", repetitions: 5 },
     { name: "runRight", repetitions: 5 },
     { name: "jumping", repetitions: 2 }
@@ -78,12 +81,28 @@ function chooseRandomAction() {
     if (action.name === "jumping") {
         jumpDirection = Math.random() < 0.5 ? "left" : "right";
     }
-
+    const dialogueCategories = {
+        runLeft: "movement",
+        runRight: "movement",
+        jumping: "movement",
+        scratching: "mischief",
+        licking: "mischief",
+        raiseHand: "greeting",
+        standSit: "idle"
+    };
+    const category = dialogueCategories[action.name];
+    if (category) {
+        if (action.name === "runLeft" || action.name === "runRight") {
+        showDialogue(category, true);
+        showDialogue(category);
+    }
+    }
     playAnimation(action.name, 180, false, action.repetitions);
 }
 character.addEventListener("dblclick", () => {
     jumpDirection = Math.random() < 0.5 ? "left" : "right";
 
+    showDialogue("doubleTap", true);
     playAnimation("jumping", 180, false, 2);
 });
 
@@ -110,7 +129,7 @@ window.glitch.onMovementBlocked((data) => {
     handlingCollision = true;
 
     const oppositeDirection =
-        data.direction === "left" ? "runRight" : "runLeft";
+        data.direction === "left" ? "runLeft" : "runRight";
 
     playAnimation(oppositeDirection, 180, false, 2);
 });
