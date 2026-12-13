@@ -1,0 +1,71 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    position: relative;
+    font-family: Arial, sans-serif;
+    background-color: #8bcdf2;
+}
+.page-background {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.hero {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+.intro {
+    width: min(95%, 900px);
+    margin-top: 500px;
+    text-align: center;
+    color: #493525;
+    text-shadow: 1px 2px 2px rgba(255, 255, 255, 0.65);
+}
+
+.tagline {
+    transform: translateX(-60px);
+    margin-bottom: 14px;
+}
+.description {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+.download-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 35px;
+    width: 100%;
+}
+.download-button {
+    display: block;
+    width: 260px;
+    height: 150px;
+    flex: 0 0 260px;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.windows-button {
+    background-image: url("assets/windows-button.png");
+}
+
+.mac-button {
+    background-image: url("assets/mac-button.png");
+}
