@@ -87,7 +87,7 @@ function showDialogue(category, force = false) {
 
     hideDialogueTimer = setTimeout(() => {
     dialogueBox.style.display = "none";
-   // window.glitch.resizeWindow(111, 120);
+    window.glitch.resizeWindow(111, 120);
     }, DIALOGUE_DISPLAY_TIME);
 }
 

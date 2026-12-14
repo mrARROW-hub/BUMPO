@@ -26,6 +26,8 @@ function createWelcomeWindow() {
 }
 
 function createBlingbaraWindow() {
+
+    icon: path.join(__dirname, 'assets', 'blingbara', 'blingbara', 'glitch-icon.ico')
     if (blingbaraWindow && !blingbaraWindow.isDestroyed()) {
         blingbaraWindow.show();
         return;

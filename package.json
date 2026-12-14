@@ -27,29 +27,34 @@
     "undici": "^7.30.5",
     "undici-types": "^7.24.6"
   },
-  "build": {
-    "appId": "com.boyurut.glitch",
-    "productName": "GLITCH",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "**/*",
-      "!dist/**/*",
-      "!glitch website/**/*"
-    ],
-    "win": {
-      "target": "nsis"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "GLITCH"
-    }
+  
+
+"build": {
+  "appId": "com.boyurut.glitch",
+  "productName": "GLITCH",
+  "directories": {
+    "output": "dist"
   },
-  "allowScripts": {
-    "electron-winstaller@5.4.0": true
+  "files": [
+    "**/*",
+    "!dist/**/*",
+    "!glitch website/**/*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "assets/blingbara/blingbara/glitch-icon.ico"
+  },
+  "mac": {
+    "target": "dmg",
+    "icon": "assets/blingbara/blingbara/glitch-icon.icns"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "GLITCH"
   }
+}
+
 }
