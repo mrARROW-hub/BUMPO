@@ -92,3 +92,20 @@ function showDialogue(category, force = false) {
 }
 
 showDialogue("idle");
+
+window.glitch.onStartUpGreeting((message) => {
+    const textElement = document.getElementById("dialogue-text");
+    const dialogueBox = document.querySelector(".dialogue-box");
+
+    if (!textElement || !dialogueBox) return;
+    clearTimeout(hideDialogueTimer);
+
+    textElement.textContent = message;
+    dialogueBox.style.display = "flex";
+
+    window.glitch.resizeWindow( 550, 400);
+    hideDialogueTimer = setTimeout(() => {
+        dialogueBox.style.display = "none";
+        window.glitch.resizeWindow(111, 120);
+    }, 12000);
+});

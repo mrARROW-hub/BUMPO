@@ -10,5 +10,10 @@ contextBridge.exposeInMainWorld('glitch', {
         ipcRenderer.on('movement-blocked', (_event, data) => {
             callback(data);
         })
+    },
+    onStartUpGreeting: (callback) => {
+        ipcRenderer.on('show-startup-greeting', (__event, message) => {
+            callback(message);
+        });
     }
 });
