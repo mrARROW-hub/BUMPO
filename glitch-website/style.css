@@ -22,12 +22,12 @@ body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     padding: 40px 20px;
 }
 .intro {
     width: min(95%, 900px);
-    margin-top: 500px;
+    margin-top: 400px;
     text-align: center;
     color: #493525;
     text-shadow: 1px 2px 2px rgba(255, 255, 255, 0.65);
@@ -36,11 +36,6 @@ body {
 .tagline {
     transform: translateX(-60px);
     margin-bottom: 14px;
-}
-.description {
-    font-size: 17px;
-    line-height: 1.6;
-    margin-bottom: 35px;
 }
 .download-options {
     display: flex;
@@ -52,9 +47,9 @@ body {
 }
 .download-button {
     display: block;
-    width: 260px;
-    height: 150px;
-    flex: 0 0 260px;
+    width: 320px;
+    height: 185px;
+    flex: 0 0 320px;
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -65,7 +60,41 @@ body {
 .windows-button {
     background-image: url("assets/windows-button.png");
 }
+.description-image {
+    display: block;
+    width: 800px;
+    max-width: 100%;
+    height: auto;
+    margin-top: 30px;
+    margin-left: 60px;
+    margin-right: 0;
+    transform: none;
+}
 
-.mac-button {
-    background-image: url("assets/mac-button.png");
+@font-face {
+    font-family: 'PixelFont';
+    src: url('assets/PressStart2P-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.credits {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 300px;
+    font-size: 13px;
+    font-family: 'PixelFont', monospace;
+    color: black;
+    position: static;    
+}
+.credits h1 {
+    font-size: 38px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.credits p {
+    margin-top: 50px;
+    font-size: 30px;
 }
