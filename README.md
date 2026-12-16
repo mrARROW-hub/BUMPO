@@ -45,6 +45,24 @@ Because your desktop deserves some company too.
 - **Windows Installer:** Install GLITCH on your Windows desktop.
 
 ---
+<h2 align="center">📸 Screenshots</h2>
+
+<div align="center">
+
+<h3>GLITCH Desktop</h3>
+<img src="assets/blingbara/blingbara/Screenshot(461).png" width="85%" alt="GLITCH desktop">
+
+<br><br>
+
+<h3>Meet Blingbara</h3>
+<img src="assets/blingbara/blingbara/Screenshot(464)" width="65%" alt="Blingbara mascot">
+
+<br><br>
+
+<h3>Welcome Experience</h3>
+<img src="assets/blingbara/blingbara/Screenshot(465)" width="85%" alt="GLITCH welcome experience">
+
+</div>
 
 ## Download
 
